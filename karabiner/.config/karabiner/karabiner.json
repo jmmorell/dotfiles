@@ -10800,6 +10800,18 @@
                         }
                     ]
                 }
+            ],
+            "simple_modifications": [
+                {
+                    "from": {
+                        "key_code": "application"
+                    },
+                    "to": [
+                        {
+                            "key_code": "right_command"
+                        }
+                    ]
+                }
             ]
         }
     ]

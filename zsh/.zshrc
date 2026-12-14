@@ -120,8 +120,8 @@ source $ZSH/oh-my-zsh.sh
 
 alias ls='ls -lA --color=auto'
 
-# Define the prompt:
-PROMPT='%F{cyan}%n@%m%f:%F{yellow}%~%f$(git_prompt_info)%# '
+# Prompt: ruta, branca git, error, durada i data/hora (~/.zsh/prompt.zsh)
+[ -f "$HOME/.zsh/prompt.zsh" ] && source "$HOME/.zsh/prompt.zsh"
 
 
 # ~/.local/bin on PATH (once, even in nested shells)

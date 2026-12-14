@@ -11,6 +11,10 @@ keybind = ctrl+page_up=previous_tab
 # --- Ratolí ---
 middle-click-action = clipboard-paste
 
+# --- Teclat ---
+# Option esquerra = Alt (dreceres de zsh com Alt+.), Option dreta = caràcters (@ # | \)
+macos-option-as-alt = left
+
 # --- Comportament ---
 confirm-close-surface = always
 

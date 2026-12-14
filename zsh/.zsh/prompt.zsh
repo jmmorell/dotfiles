@@ -13,6 +13,9 @@ _prompt_preexec() { _prompt_start=$EPOCHREALTIME }
 
 _prompt_precmd() {
   local exit=$?
+
+  # Línia en blanc abans de cada prompt, excepte el primer
+  if [[ -n $_prompt_drawn ]]; then print; else _prompt_drawn=1; fi
   vcs_info
 
   # Branca + commits per pujar/baixar
@@ -65,6 +68,9 @@ _prompt_precmd() {
   PROMPT="%F{blue}${path_txt}%f${g}${(l:pad:: :)}${e}${t}%F{8}${date} ${hora}%f"
   PROMPT+=$'\n'"%(?.%F{green}.%F{red})❯%f "
 }
+
+# L'ordre que escrius, en negreta
+zle_highlight=(default:bold)
 
 add-zsh-hook preexec _prompt_preexec
 add-zsh-hook precmd  _prompt_precmd

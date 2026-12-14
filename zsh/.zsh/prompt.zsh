@@ -36,9 +36,9 @@ _prompt_precmd() {
     unset _prompt_start
   fi
 
-  # Data: "14 dec 14:32"
+  # Data: "14 Dec 14:32"
   local LC_ALL=C
-  local date=${(L)$(strftime '%-d %b' $EPOCHSECONDS)}
+  local date=$(strftime '%-d %b' $EPOCHSECONDS)
   local hora=$(strftime '%H:%M' $EPOCHSECONDS)
 
   # Textos sense colors per calcular l'espai entre esquerra i dreta

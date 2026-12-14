@@ -118,6 +118,9 @@ source $ZSH/oh-my-zsh.sh
 # Prompt: ruta, branca git, error, durada i data/hora (~/.zsh/prompt.zsh)
 [ -f "$HOME/.zsh/prompt.zsh" ] && source "$HOME/.zsh/prompt.zsh"
 
+# Connectors (~/.zsh/plugins.zsh): ha de ser l'últim
+[ -f "$HOME/.zsh/plugins.zsh" ] && source "$HOME/.zsh/plugins.zsh"
+
 
 # ~/.local/bin on PATH (once, even in nested shells)
 case ":$PATH:" in

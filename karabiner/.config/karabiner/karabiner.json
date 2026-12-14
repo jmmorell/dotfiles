@@ -3433,7 +3433,8 @@
                                             "^com\\.realvnc\\.vncviewer\\.",
                                             "^com\\.microsoft\\.windowsapp$",
                                             "^com\\.jumpdesktop\\.JumpDesktop$",
-                                            "^tv\\.parsec\\.www$"
+                                            "^tv\\.parsec\\.www$",
+                                            "^com\\.mitchellh\\.ghostty$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }
@@ -3496,7 +3497,8 @@
                                             "^com\\.realvnc\\.vncviewer\\.",
                                             "^com\\.microsoft\\.windowsapp$",
                                             "^com\\.jumpdesktop\\.JumpDesktop$",
-                                            "^tv\\.parsec\\.www$"
+                                            "^tv\\.parsec\\.www$",
+                                            "^com\\.mitchellh\\.ghostty$"
                                         ],
                                         "type": "frontmost_application_unless"
                                     }

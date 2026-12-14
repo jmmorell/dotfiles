@@ -118,7 +118,8 @@ source $ZSH/oh-my-zsh.sh
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
 
-alias ls='ls -lA --color=auto'
+# Alias (~/.zsh/aliases.zsh)
+[ -f "$HOME/.zsh/aliases.zsh" ] && source "$HOME/.zsh/aliases.zsh"
 
 # Prompt: ruta, branca git, error, durada i data/hora (~/.zsh/prompt.zsh)
 [ -f "$HOME/.zsh/prompt.zsh" ] && source "$HOME/.zsh/prompt.zsh"

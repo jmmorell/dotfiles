@@ -7,10 +7,10 @@ Personal configuration for my Linux (Xubuntu) and macOS setups, managed with [GN
 | Package    | Links to                  | Notes                                 |
 |------------|---------------------------|---------------------------------------|
 | `bash`     | `~/.bashrc`               | Ubuntu defaults + a few aliases       |
-| `zsh`      | `~/.zshrc`                | Oh My Zsh, `robbyrussell` theme       |
+| `zsh`      | `~/.zshrc`, `~/.zsh/`     | Oh My Zsh + own prompt, aliases and history (see below) |
 | `vim`      | `~/.vimrc`                | vim-plug, `vim-one` light theme       |
 | `kitty`    | `~/.config/kitty/`        | JetBrains Mono, light theme           |
-| `ghostty`  | `~/.config/ghostty/`      | JetBrains Mono, Atom One Light theme  |
+| `ghostty`  | `~/.config/ghostty/`      | JetBrains Mono, Atom One Light theme, middle-click paste |
 | `karabiner`| `~/.config/karabiner/`    | macOS only: Linux-style shortcuts (see below) |
 | `git`      | `~/.gitconfig`            | Identity + `gh` as credential helper  |
 | `claude`   | `~/.claude/settings.json` | Claude Code settings only (see below) |
@@ -70,9 +70,24 @@ Approving "Always allow" in Claude Code writes rules into this file, so review `
 
 **Ghostty** also reads `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`, and that file wins over `~/.config/ghostty/`. Empty or remove it after linking.
 
+**zsh**: the tracked `.zshrc` needs Oh My Zsh, so on macOS keep your own `~/.zshrc` and load only the files in `~/.zsh/`, which work without it:
+
+```sh
+mkdir -p ~/.zsh && ln -s ~/dotfiles/zsh/.zsh/*.zsh ~/.zsh/
+```
+
+```sh
+# in ~/.zshrc
+for f in ~/.zsh/{history,aliases,prompt}.zsh; do [ -f "$f" ] && source "$f"; done
+```
+
+- `prompt.zsh`: path, git branch (`*` unstaged, `+` staged, `↑`/`↓` ahead/behind), exit status, duration over 5 s, and date/time on the right.
+- `aliases.zsh`: `ls` as a long listing with human-readable sizes and type markers; `la` adds hidden files.
+- `history.zsh`: 5000 commands, shared across sessions.
+
 **Karabiner-Elements** rewrites `karabiner.json` whenever you change something in its UI, so Stow must link the whole `~/.config/karabiner` directory, not the file. Move the existing directory away before linking, then review `git diff` after changing settings in the app.
 
-- `karabiner.json` is the active config: the `Josep · …` rules plus a per-device swap of `<` and `º` on the built-in Apple ISO keyboard.
+- `karabiner.json` is the active config: the `Josep · …` rules plus a per-device swap of `<` and `º` on the built-in Apple ISO keyboard. The PC Menu key is mapped to right Command, so tapping it alone opens Spotlight like the Windows key.
 - `assets/complex_modifications/josep.json` holds the same rules, so they show up under *Add predefined rule* as **Josep** on a fresh install.
 - Rules are evaluated in order; `Josep · Ctrl → Cmd` must stay last.
 

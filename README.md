@@ -78,13 +78,14 @@ mkdir -p ~/.zsh && ln -s ~/dotfiles/zsh/.zsh/*.zsh ~/.zsh/
 
 ```sh
 # in ~/.zshrc
-for f in ~/.zsh/{history,aliases,prompt,plugins}.zsh; do [ -f "$f" ] && source "$f"; done
+for f in ~/.zsh/{history,aliases,prompt,completion,plugins}.zsh; do [ -f "$f" ] && source "$f"; done
 ```
 
 - `prompt.zsh`: path, git branch (`*` unstaged, `+` staged, `↑`/`↓` ahead/behind), exit status, duration over 5 s, and date/time on the right.
 - `aliases.zsh`: `ls` as a long listing with human-readable sizes and type markers; `la` adds hidden files.
 - `history.zsh`: 5000 timestamped commands shared across sessions; `h [text]` lists or searches them.
-- `plugins.zsh`: loads [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) and [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) if installed (`brew install` / `apt install`), with colors tuned for a light theme. Load it last.
+- `completion.zsh`: Tab opens a menu you can move through with the arrow keys (needs `compinit`).
+- `plugins.zsh`: loads [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) and [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) if installed (`brew install` / `apt install`), with colors tuned for a light theme. Suggestions come from history, then from completion. Load it last.
 
 **Karabiner-Elements** rewrites `karabiner.json` whenever you change something in its UI, so Stow must link the whole `~/.config/karabiner` directory, not the file. Move the existing directory away before linking, then review `git diff` after changing settings in the app.
 

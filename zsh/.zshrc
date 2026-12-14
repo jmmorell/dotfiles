@@ -118,6 +118,9 @@ source $ZSH/oh-my-zsh.sh
 # Prompt: ruta, branca git, error, durada i data/hora (~/.zsh/prompt.zsh)
 [ -f "$HOME/.zsh/prompt.zsh" ] && source "$HOME/.zsh/prompt.zsh"
 
+# Autocompletat (~/.zsh/completion.zsh)
+[ -f "$HOME/.zsh/completion.zsh" ] && source "$HOME/.zsh/completion.zsh"
+
 # Connectors (~/.zsh/plugins.zsh): ha de ser l'últim
 [ -f "$HOME/.zsh/plugins.zsh" ] && source "$HOME/.zsh/plugins.zsh"
 

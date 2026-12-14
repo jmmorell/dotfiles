@@ -14,7 +14,9 @@ _zsh_load_plugin() {
   return 1
 }
 
-# Suggeriments en gris a partir de l'historial; → per acceptar-los
+# Suggeriments en gris: primer de l'historial i, si no n'hi ha, de l'autocompletat.
+# → per acceptar-los
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#bbbbbb'
 _zsh_load_plugin zsh-autosuggestions
 

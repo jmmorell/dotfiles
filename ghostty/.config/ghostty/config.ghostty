@@ -8,6 +8,9 @@ adjust-font-baseline = -1
 keybind = ctrl+page_down=next_tab
 keybind = ctrl+page_up=previous_tab
 
+# --- Ratolí ---
+middle-click-action = clipboard-paste
+
 # --- Comportament ---
 confirm-close-surface = always
 

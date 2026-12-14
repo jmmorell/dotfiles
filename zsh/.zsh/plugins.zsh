@@ -15,7 +15,7 @@ _zsh_load_plugin() {
 }
 
 # Suggeriments en gris a partir de l'historial; → per acceptar-los
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#bbbbbb'
 _zsh_load_plugin zsh-autosuggestions
 
 # Colors de l'ordre mentre l'escrius (ha de ser l'últim connector)

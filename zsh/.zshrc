@@ -1,11 +1,5 @@
-# History settings
-HISTFILE=~/.zsh_history
-HISTSIZE=5000
-SAVEHIST=5000
-setopt INC_APPEND_HISTORY  # Save history immediately
-setopt HIST_IGNORE_DUPS                # Don’t store duplicate commands
-setopt HIST_REDUCE_BLANKS              # Remove superfluous blanks before saving
-setopt SHARE_HISTORY                   # Share command history across sessions
+# Historial (~/.zsh/history.zsh)
+[ -f "$HOME/.zsh/history.zsh" ] && source "$HOME/.zsh/history.zsh"
 
 # Misc
 setopt CORRECT            # Spell correction

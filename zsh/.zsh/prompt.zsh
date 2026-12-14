@@ -66,7 +66,7 @@ _prompt_precmd() {
   [[ -n $took ]] && t="%F{yellow}${took}%f  "
 
   PROMPT="%F{blue}${path_txt}%f${g}${(l:pad:: :)}${e}${t}%F{8}${date} ${hora}%f"
-  PROMPT+=$'\n'"%(?.%F{green}.%F{red})❯%f "
+  PROMPT+=$'\n'"%(?.%F{green}.%F{red})%(!.#.▶)%f "
 }
 
 # L'ordre que escrius, en negreta

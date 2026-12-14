@@ -10,7 +10,7 @@ Personal configuration for my Linux (Xubuntu) and macOS setups, managed with [GN
 | `zsh`      | `~/.zshrc`, `~/.zsh/`     | Oh My Zsh + own prompt, aliases and history (see below) |
 | `vim`      | `~/.vimrc`                | vim-plug, `vim-one` light theme       |
 | `kitty`    | `~/.config/kitty/`        | JetBrains Mono, light theme           |
-| `ghostty`  | `~/.config/ghostty/`      | JetBrains Mono, Atom One Light theme, middle-click paste, left Option as Alt |
+| `ghostty`  | `~/.config/ghostty/`      | JetBrains Mono, Atom One Light theme, middle-click paste, left Option as Alt, restores windows |
 | `karabiner`| `~/.config/karabiner/`    | macOS only: Linux-style shortcuts (see below) |
 | `git`      | `~/.gitconfig`            | Identity + `gh` as credential helper  |
 | `claude`   | `~/.claude/settings.json` | Claude Code settings only (see below) |

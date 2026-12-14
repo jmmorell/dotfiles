@@ -17,6 +17,7 @@ macos-option-as-alt = left
 
 # --- Comportament ---
 confirm-close-surface = always
+window-save-state = always
 
 # --- Tema ---
 theme = Atom One Light

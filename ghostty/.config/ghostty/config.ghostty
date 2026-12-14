@@ -16,7 +16,7 @@ middle-click-action = clipboard-paste
 macos-option-as-alt = left
 
 # --- Comportament ---
-confirm-close-surface = always
+confirm-close-surface = true
 window-save-state = always
 
 # --- Tema ---

@@ -83,7 +83,7 @@ for f in ~/.zsh/{history,aliases,prompt,completion,plugins}.zsh; do [ -f "$f" ] 
 
 - `prompt.zsh`: path, git branch (`*` unstaged, `+` staged, `↑`/`↓` ahead/behind), exit status, duration over 5 s, and date/time on the right.
 - `aliases.zsh`: `ls` as a long listing with human-readable sizes and type markers; `la` adds hidden files.
-- `history.zsh`: 5000 timestamped commands shared across sessions; `h [text]` lists or searches them.
+- `history.zsh`: 5000 timestamped commands, saved immediately but not shared with tabs already open; `h [text]` lists or searches them.
 - `completion.zsh`: Tab opens a menu you can move through with the arrow keys (needs `compinit`).
 - `plugins.zsh`: loads [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) and [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) if installed (`brew install` / `apt install`), with colors tuned for a light theme. Suggestions come from history, then from completion. Load it last.
 

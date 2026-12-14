@@ -1,7 +1,5 @@
 # --- Alias ---
-alias ls='ls -l --color=auto'
-alias ll='ls -alF'
+alias ls='ls -lF --color=auto'
 alias la='ls -A'
-alias l='ls -F'
 alias grep='grep --color=auto'
 alias vi='vim'

@@ -69,8 +69,8 @@ _prompt_precmd() {
   PROMPT+=$'\n'"%(?.%F{green}.%F{red})%(!.#.▶)%f "
 }
 
-# L'ordre que escrius, en negreta
-zle_highlight=(default:bold)
+# L'ordre que escrius, en negreta; el text trobat amb Ctrl+R, en magenta
+zle_highlight=(default:bold isearch:fg=magenta,bold)
 
 add-zsh-hook preexec _prompt_preexec
 add-zsh-hook precmd  _prompt_precmd

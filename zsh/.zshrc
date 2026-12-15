@@ -125,6 +125,9 @@ source $ZSH/oh-my-zsh.sh
 [ -f "$HOME/.zsh/plugins.zsh" ] && source "$HOME/.zsh/plugins.zsh"
 
 
+# Default editor
+export EDITOR=vim
+
 # ~/.local/bin on PATH (once, even in nested shells)
 case ":$PATH:" in
   *":$HOME/.local/bin:"*) ;;

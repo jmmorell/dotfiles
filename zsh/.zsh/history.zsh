@@ -2,6 +2,7 @@
 HISTFILE=~/.zsh_history
 HISTSIZE=5000
 SAVEHIST=5000
+unsetopt SHARE_HISTORY      # No comparteix l'historial entre pestanyes obertes (Oh My Zsh ho activa)
 setopt INC_APPEND_HISTORY   # Desa cada ordre immediatament (les altres pestanyes la veuen en obrir-se)
 setopt HIST_IGNORE_DUPS     # No desa una ordre repetida just després de si mateixa
 setopt HIST_REDUCE_BLANKS   # Treu espais sobrers abans de desar

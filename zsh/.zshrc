@@ -1,6 +1,3 @@
-# Historial (~/.zsh/history.zsh)
-[ -f "$HOME/.zsh/history.zsh" ] && source "$HOME/.zsh/history.zsh"
-
 # Misc
 setopt CORRECT            # Spell correction
 
@@ -81,6 +78,9 @@ ZSH_THEME="robbyrussell"
 #plugins=(git)
 
 source $ZSH/oh-my-zsh.sh
+
+# Historial (~/.zsh/history.zsh): després d'Oh My Zsh, que activa SHARE_HISTORY
+[ -f "$HOME/.zsh/history.zsh" ] && source "$HOME/.zsh/history.zsh"
 
 # User configuration
 

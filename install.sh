@@ -7,6 +7,51 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 PACKAGES=("$@")
 [ ${#PACKAGES[@]} -eq 0 ] && PACKAGES=(bash zsh vim kitty git claude)
 
+# Third-party Claude Code skill, pinned: review the changes before bumping it.
+SKILL_REPO=https://github.com/cloudflare/security-audit-skill
+SKILL_COMMIT=8304034de403082b389a20eeef0e19ad4bc2078c
+
+# Plugins come from enabledPlugins in settings.json, so they are listed only once.
+install_claude_plugins() {
+  local plugin
+  command -v claude >/dev/null || { echo "warning: 'claude' not found, plugins skipped" >&2; return 0; }
+  # Also writes extraKnownMarketplaces to settings.json, which already tracks it.
+  claude plugin marketplace add anthropics/claude-plugins-official </dev/null >/dev/null ||
+    echo "warning: could not add the official plugin marketplace" >&2
+  # "|| true": with no plugin enabled, grep fails and pipefail would stop the script.
+  { grep -oE '"[^"@]+@[^"]+": *true' "$DIR/claude/.claude/settings.json" || true; } | cut -d'"' -f2 |
+    while read -r plugin; do
+      if claude plugin install "$plugin" </dev/null >/dev/null; then
+        echo "Claude plugin: $plugin"
+      else
+        echo "warning: could not install Claude plugin $plugin" >&2
+      fi
+    done
+}
+
+# Copied, not linked: the skill must not change while an audit is running.
+install_claude_skill() {
+  local dest="$HOME/.claude/skills/security-audit" tmp
+  if [ "$(cat "$dest/.installed-commit" 2>/dev/null)" = "$SKILL_COMMIT" ]; then
+    echo "Claude skill: security-audit (up to date)"
+    return 0
+  fi
+  tmp="$(mktemp -d)"
+  if git init -q "$tmp" &&
+     git -C "$tmp" fetch -q --depth 1 "$SKILL_REPO" "$SKILL_COMMIT" &&
+     git -C "$tmp" checkout -q FETCH_HEAD &&
+     [ -f "$tmp/skills/security-audit/SKILL.md" ]; then
+    mkdir -p "$HOME/.claude/skills"
+    rm -rf "$dest"
+    cp -RL "$tmp/skills/security-audit" "$dest"
+    echo "$SKILL_COMMIT" > "$dest/.installed-commit"
+    echo "Claude skill: security-audit (${SKILL_COMMIT:0:7})"
+  else
+    echo "warning: could not install the security-audit skill" >&2
+  fi
+  rm -rf "$tmp"
+}
+
 for cmd in git stow; do
   command -v "$cmd" >/dev/null || { echo "error: '$cmd' is required" >&2; exit 1; }
 done
@@ -32,6 +77,10 @@ echo "Linked: ${PACKAGES[*]}"
 
 git -C "$DIR" config core.hooksPath githooks
 echo "Enabled gitleaks pre-commit hook"
+
+case " ${PACKAGES[*]} " in
+  *" claude "*) install_claude_plugins; install_claude_skill ;;
+esac
 
 missing=()
 command -v gh       >/dev/null || missing+=("gh")

@@ -58,7 +58,14 @@ Installers that append to `~/.bashrc` or `~/.zshrc` still write into the tracked
 
 Only `settings.json` is tracked. `.gitignore` allow-lists `settings.json`, `CLAUDE.md`, `keybindings.json`, `agents/` and `commands/` under `claude/.claude/`. Credentials, transcripts and caches in `~/.claude` are never committed.
 
-Approving "Always allow" in Claude Code writes rules into this file, so review `git diff` before committing.
+When the `claude` package is selected, `install.sh` also:
+
+- installs the plugins enabled in `settings.json` (needs the `claude` CLI; always the current versions);
+- copies Cloudflare's [security-audit](https://github.com/cloudflare/security-audit-skill) skill to `~/.claude/skills/`, pinned to a commit. To update it, review the changes upstream, bump `SKILL_COMMIT` in `install.sh` and re-run. Local edits to the copy are lost when the commit changes.
+
+If either step fails, it prints a warning and carries on.
+
+Approving "Always allow" in Claude Code writes rules into `settings.json`, so review `git diff` before committing.
 
 ## macOS
 

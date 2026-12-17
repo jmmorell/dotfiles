@@ -49,7 +49,7 @@ call plug#end()
 
 " themes & colors
 
-if $TERM ==# 'linux' || empty($DISPLAY)
+if $TERM ==# 'linux'
     " Pure console: limited colors
     set notermguicolors
     set t_Co=16

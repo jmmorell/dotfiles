@@ -1,11 +1,24 @@
 #!/usr/bin/env bash
 # Link dotfiles into $HOME with GNU Stow. Safe to re-run.
-# Usage: ./install.sh [package ...]   (default: all packages)
+# Usage: ./install.sh [package ...]   (default: the packages for this OS)
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
+
+# "linux" and "macos" hold the settings that differ between systems.
+case "$(uname -s)" in
+  Darwin) OS_PACKAGE=macos; DEFAULT_PACKAGES=(zsh vim ghostty karabiner git claude) ;;
+  *)      OS_PACKAGE=linux; DEFAULT_PACKAGES=(bash zsh vim kitty ghostty git claude) ;;
+esac
+
 PACKAGES=("$@")
-[ ${#PACKAGES[@]} -eq 0 ] && PACKAGES=(bash zsh vim kitty git claude)
+[ ${#PACKAGES[@]} -eq 0 ] && PACKAGES=("${DEFAULT_PACKAGES[@]}")
+
+# ghostty gets its font size from the OS package, so always link them together.
+case " ${PACKAGES[*]} " in
+  *" $OS_PACKAGE "*) ;;
+  *" ghostty "*) PACKAGES+=("$OS_PACKAGE") ;;
+esac
 
 # Third-party Claude Code skill, pinned: review the changes before bumping it.
 SKILL_REPO=https://github.com/cloudflare/security-audit-skill
@@ -86,9 +99,12 @@ missing=()
 command -v gh       >/dev/null || missing+=("gh")
 command -v gitleaks >/dev/null || missing+=("gitleaks (pre-commit hook will refuse commits)")
 command -v zsh      >/dev/null || missing+=("zsh")
-[ -d "$HOME/.oh-my-zsh" ]      || missing+=("Oh My Zsh")
 command -v curl     >/dev/null || missing+=("curl (vim-plug auto-install)")
-command -v kitty    >/dev/null || missing+=("kitty")
+if [ "$OS_PACKAGE" = linux ]; then
+  [ -d "$HOME/.oh-my-zsh" ]    || missing+=("Oh My Zsh")
+  command -v kitty   >/dev/null || missing+=("kitty")
+  command -v ghostty >/dev/null || missing+=("ghostty")
+fi
 if [ ${#missing[@]} -gt 0 ]; then
   echo "Optional dependencies not found:"
   printf '  - %s\n' "${missing[@]}"

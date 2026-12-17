@@ -40,8 +40,7 @@ _prompt_precmd() {
   fi
 
   # Data: "14 Dec 14:32"
-  local LC_ALL=C
-  local date=$(strftime '%-d %b' $EPOCHSECONDS)
+  local date=$(LC_ALL=C; strftime '%-d %b' $EPOCHSECONDS)
   local hora=$(strftime '%H:%M' $EPOCHSECONDS)
 
   # Textos sense colors per calcular l'espai entre esquerra i dreta

@@ -12,3 +12,6 @@ karabiner/.config/karabiner/automatic_backups/
 karabiner/.config/karabiner/*.bak-*
 karabiner/.config/karabiner/assets/complex_modifications/*
 !karabiner/.config/karabiner/assets/complex_modifications/josep.json
+
+# Ghostty: machine-specific settings (if the whole directory is linked)
+ghostty/.config/ghostty/local.ghostty

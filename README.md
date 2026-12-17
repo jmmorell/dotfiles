@@ -47,6 +47,7 @@ Machine-specific settings and secrets go in untracked files, loaded last so they
 | `~/.bashrc.local`    | `.bashrc`        |
 | `~/.zshrc.local`     | `.zshrc`         |
 | `~/.gitconfig.local` | `.gitconfig` (`[include]`) |
+| `~/.config/ghostty/local.ghostty` | `config.ghostty` (`config-file`) |
 
 Installers that append to `~/.bashrc` or `~/.zshrc` still write into the tracked files, so review `git diff` before committing.
 

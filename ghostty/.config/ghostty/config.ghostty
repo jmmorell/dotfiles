@@ -23,3 +23,6 @@ window-save-state = always
 
 # --- Tema ---
 theme = Atom One Light
+
+# --- Ajustos d'aquesta màquina (fora de git; "?" = opcional). Es carrega després d'aquest fitxer ---
+config-file = ?~/.config/ghostty/local.ghostty

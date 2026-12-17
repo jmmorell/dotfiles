@@ -10,6 +10,8 @@ keybind = ctrl+page_up=previous_tab
 
 # --- Ratolí ---
 middle-click-action = clipboard-paste
+# Copia en seleccionar, al mateix porta-retalls que enganxa el clic del mig
+copy-on-select = both
 
 # --- Teclat ---
 # Option esquerra = Alt (dreceres de zsh com Alt+.), Option dreta = caràcters (@ # | \)

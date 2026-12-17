@@ -24,7 +24,7 @@ fi
 
 # --- Configuració pròpia (~/.zsh) ---
 # Després d'Oh My Zsh, que canvia l'historial i els àlies. "plugins" ha de ser l'últim.
-for _f in history aliases prompt completion fzf plugins; do
+for _f in history aliases prompt completion permisos fzf plugins; do
   [ -f "$HOME/.zsh/$_f.zsh" ] && source "$HOME/.zsh/$_f.zsh"
 done
 unset _f

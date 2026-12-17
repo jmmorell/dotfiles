@@ -91,6 +91,7 @@ brew bundle --file ~/dotfiles/Brewfile
 - `aliases.zsh`: `ls` as a long listing with human-readable sizes and type markers; `la` adds hidden files.
 - `history.zsh`: 5000 timestamped commands, saved immediately but not shared with tabs already open; `h [text]` lists or searches them.
 - `completion.zsh`: Tab opens a menu you can move through with the arrow keys, case-insensitive (needs `compinit`).
+- `permisos.zsh`: macOS only; warns when you `cd` into a folder that macOS blocks for the terminal (Privacy & Security → Files & Folders).
 - `fzf.zsh`: [fzf](https://github.com/junegunn/fzf) lists for history (Ctrl+R), files (Ctrl+T) and directories (Alt+C), if installed (`brew install` / `apt install`).
 - `plugins.zsh`: loads [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) and [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) if installed (`brew install` / `apt install`), with colors tuned for a light theme. Suggestions come from history, then from completion. Load it last.
 

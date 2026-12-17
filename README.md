@@ -69,6 +69,14 @@ Approving "Always allow" in Claude Code writes rules into `settings.json`, so re
 
 ## macOS
 
+On a new Mac, install the programs first with [Homebrew](https://brew.sh):
+
+```sh
+brew bundle --file ~/dotfiles/Brewfile
+```
+
+`Brewfile` lists command-line tools, apps and VS Code extensions. It is maintained by hand: add a line when you install something worth keeping. Entries for apps already installed outside Homebrew may fail.
+
 `ghostty` and `karabiner` are not in `install.sh`'s default list. Link them explicitly:
 
 ```sh

@@ -16,6 +16,12 @@ Personal configuration for my Linux (Xubuntu) and macOS setups, managed with [GN
 | `claude`   | `~/.claude/settings.json`, `~/.claude/statusline-command.sh` | Claude Code settings and status line only (see below) |
 | `githooks` | —                         | gitleaks pre-commit hook for this repo |
 
+## Using it yourself
+
+These settings are tailored to my own needs. Feel free to look around and take whatever is useful to you.
+
+If you run `install.sh`, review the packages first and link only the ones you want. `git/.gitconfig` contains my name and email: change the `[user]` section, or override it in `~/.gitconfig.local`.
+
 ## Install
 
 ```sh
@@ -66,10 +72,6 @@ Two related settings live outside `$HOME` or are rewritten by Xfce, so `install.
   Then log out and back in.
 
 - **Larger console font:** run `./console-font.sh` (Terminus 12x24; needs `sudo`). For another size: `./console-font.sh 14x28`.
-
-## Using it yourself
-
-`git/.gitconfig` contains my name and email. Change the `[user]` section, or override it in `~/.gitconfig.local`.
 
 ## Claude Code
 

@@ -50,6 +50,22 @@ Machine-specific settings and secrets go in untracked files, loaded last so they
 
 Installers that append to `~/.bashrc` or `~/.zshrc` still write into the tracked files, so review `git diff` before committing.
 
+## Linux text consoles (ttys)
+
+`zsh/.zsh/tty.zsh` only acts when `$TERM` is `linux`. It adds `paleta <name>` to change the 16 console colours (`paleta reset` restores them) and starts Claude Code with its dark ANSI theme.
+
+Two related settings live outside this repo, so set them by hand on a new machine:
+
+- **Black screen with only the cursor when returning from a tty to Xfce (NVIDIA):** make the compositor use `xpresent`:
+
+  ```sh
+  xfconf-query -c xfwm4 -p /general/vblank_mode -n -t string -s xpresent
+  ```
+
+  Then log out and back in.
+
+- **Larger console font:** in `/etc/default/console-setup`, set `FONTFACE="Terminus"` and `FONTSIZE="12x24"`, then run `sudo setupcon --save`.
+
 ## Using it yourself
 
 `git/.gitconfig` contains my name and email. Change the `[user]` section, or override it in `~/.gitconfig.local`.

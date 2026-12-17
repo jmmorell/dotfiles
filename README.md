@@ -12,6 +12,7 @@ Personal configuration for my Linux (Xubuntu) and macOS setups, managed with [GN
 | `kitty`    | `~/.config/kitty/`        | JetBrains Mono, light theme           |
 | `ghostty`  | `~/.config/ghostty/`      | JetBrains Mono, Atom One Light theme, middle-click paste, left Option as Alt, restores windows |
 | `karabiner`| `~/.config/karabiner/`    | macOS only: Linux-style shortcuts (see below) |
+| `linux`, `macos` | `~/.config/ghostty/os.ghostty` | Settings that differ between systems: Ghostty font size |
 | `git`      | `~/.gitconfig`            | Identity + `gh` as credential helper  |
 | `claude`   | `~/.claude/settings.json`, `~/.claude/statusline-command.sh` | Claude Code settings and status line only (see below) |
 | `githooks` | —                         | gitleaks pre-commit hook for this repo |
@@ -26,9 +27,16 @@ If you run `install.sh`, review the packages first and link only the ones you wa
 
 ```sh
 git clone https://github.com/jmmorell/dotfiles.git ~/dotfiles
-~/dotfiles/install.sh            # all packages
+~/dotfiles/install.sh            # the packages for this OS
 ~/dotfiles/install.sh zsh vim    # or just some
 ```
+
+By default it links:
+
+- **Linux:** `bash zsh vim kitty ghostty git claude linux`
+- **macOS:** `zsh vim ghostty karabiner git claude macos`
+
+Selecting `ghostty` also links `linux` or `macos`, whichever matches.
 
 `install.sh` links the packages with Stow, enables the gitleaks pre-commit hook and lists missing optional dependencies. It's safe to re-run.
 
@@ -96,10 +104,10 @@ brew bundle --file ~/dotfiles/Brewfile
 
 `Brewfile` lists command-line tools, apps and VS Code extensions. It is maintained by hand: add a line when you install something worth keeping. Entries for apps already installed outside Homebrew may fail.
 
-`ghostty` and `karabiner` are not in `install.sh`'s default list. Link them explicitly, with `zsh`:
+Then link the macOS packages:
 
 ```sh
-~/dotfiles/install.sh ghostty karabiner zsh
+~/dotfiles/install.sh
 ```
 
 **Ghostty** also reads `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`, and that file wins over `~/.config/ghostty/`. Empty or remove it after linking.
@@ -114,7 +122,7 @@ brew bundle --file ~/dotfiles/Brewfile
 - `fzf.zsh`: [fzf](https://github.com/junegunn/fzf) lists for history (Ctrl+R), files (Ctrl+T) and directories (Alt+C), the last two with a preview, if installed (`brew install` / `apt install`).
 - `plugins.zsh`: loads [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) and [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) if installed (`brew install` / `apt install`), with colors tuned for a light theme. Suggestions come from history, then from completion. Load it last.
 
-**Karabiner-Elements** rewrites `karabiner.json` whenever you change something in its UI, so Stow must link the whole `~/.config/karabiner` directory, not the file. Move the existing directory away before linking, then review `git diff` after changing settings in the app.
+**Karabiner-Elements** rewrites `karabiner.json` whenever you change something in its UI, so Stow must link the whole `~/.config/karabiner` directory, not the file. Move the existing directory away before running `install.sh`, then review `git diff` after changing settings in the app.
 
 - `karabiner.json` is the active config: the `Josep · …` rules plus a per-device swap of `<` and `º` on the built-in Apple ISO keyboard. The PC Menu key is mapped to right Command, so tapping it alone opens Spotlight like the Windows key.
 - `assets/complex_modifications/josep.json` holds the same rules, so they show up under *Add predefined rule* as **Josep** on a fresh install.

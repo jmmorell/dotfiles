@@ -54,7 +54,7 @@ Installers that append to `~/.bashrc` or `~/.zshrc` still write into the tracked
 
 `zsh/.zsh/tty.zsh` only acts when `$TERM` is `linux`. It adds `paleta <name>` to change the 16 console colours (`paleta reset` restores them) and starts Claude Code with its dark ANSI theme.
 
-Two related settings live outside this repo, so set them by hand on a new machine:
+Two related settings live outside `$HOME` or are rewritten by Xfce, so `install.sh` does not apply them:
 
 - **Black screen with only the cursor when returning from a tty to Xfce (NVIDIA):** make the compositor use `xpresent`:
 
@@ -64,7 +64,7 @@ Two related settings live outside this repo, so set them by hand on a new machin
 
   Then log out and back in.
 
-- **Larger console font:** in `/etc/default/console-setup`, set `FONTFACE="Terminus"` and `FONTSIZE="12x24"`, then run `sudo setupcon --save`.
+- **Larger console font:** run `./console-font.sh` (Terminus 12x24; needs `sudo`). For another size: `./console-font.sh 14x28`.
 
 ## Using it yourself
 

@@ -7,7 +7,7 @@ Personal configuration for my Linux (Xubuntu) and macOS setups, managed with [GN
 | Package    | Links to                  | Notes                                 |
 |------------|---------------------------|---------------------------------------|
 | `bash`     | `~/.bashrc`               | Ubuntu defaults + a few aliases       |
-| `zsh`      | `~/.zshrc`, `~/.zsh/`     | Oh My Zsh + own prompt, aliases and history (see below) |
+| `zsh`      | `~/.zshrc`, `~/.zsh/`     | Own prompt, aliases and history; Oh My Zsh if installed (see below) |
 | `vim`      | `~/.vimrc`                | vim-plug, `vim-one` light theme       |
 | `kitty`    | `~/.config/kitty/`        | JetBrains Mono, light theme           |
 | `ghostty`  | `~/.config/ghostty/`      | JetBrains Mono, Atom One Light theme, middle-click paste, left Option as Alt, restores windows |
@@ -33,7 +33,7 @@ Stow never overwrites existing files. If `~/.bashrc` or another target already e
 ### Dependencies
 
 - `stow`, `git`, [`gh`](https://cli.github.com/)
-- [Oh My Zsh](https://ohmyz.sh/) for `zsh`
+- [Oh My Zsh](https://ohmyz.sh/) for `zsh` (optional; not used on macOS)
 - `curl` for vim: [vim-plug](https://github.com/junegunn/vim-plug) and plugins install themselves the first time vim starts
 - [kitty](https://sw.kovidgoyal.net/kitty/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/)
 - [gitleaks](https://github.com/gitleaks/gitleaks) ≥ 8.19 for the pre-commit hook
@@ -77,24 +77,15 @@ brew bundle --file ~/dotfiles/Brewfile
 
 `Brewfile` lists command-line tools, apps and VS Code extensions. It is maintained by hand: add a line when you install something worth keeping. Entries for apps already installed outside Homebrew may fail.
 
-`ghostty` and `karabiner` are not in `install.sh`'s default list. Link them explicitly:
+`ghostty` and `karabiner` are not in `install.sh`'s default list. Link them explicitly, with `zsh`:
 
 ```sh
-~/dotfiles/install.sh ghostty karabiner
+~/dotfiles/install.sh ghostty karabiner zsh
 ```
 
 **Ghostty** also reads `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`, and that file wins over `~/.config/ghostty/`. Empty or remove it after linking.
 
-**zsh**: the tracked `.zshrc` needs Oh My Zsh, so on macOS keep your own `~/.zshrc` and load only the files in `~/.zsh/`, which work without it:
-
-```sh
-mkdir -p ~/.zsh && ln -s ~/dotfiles/zsh/.zsh/*.zsh ~/.zsh/
-```
-
-```sh
-# in ~/.zshrc
-for f in ~/.zsh/{history,aliases,prompt,completion,plugins}.zsh; do [ -f "$f" ] && source "$f"; done
-```
+**zsh**: the same `.zshrc` works on Linux and macOS. It loads Oh My Zsh if installed, otherwise just `compinit`, and then the files in `~/.zsh/`:
 
 - `prompt.zsh`: path, git branch (`*` unstaged, `+` staged, `↑`/`↓` ahead/behind), exit status, duration over 5 s, and date/time on the right.
 - `aliases.zsh`: `ls` as a long listing with human-readable sizes and type markers; `la` adds hidden files.

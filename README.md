@@ -13,7 +13,7 @@ Personal configuration for my Linux (Xubuntu) and macOS setups, managed with [GN
 | `ghostty`  | `~/.config/ghostty/`      | JetBrains Mono, Atom One Light theme, middle-click paste, left Option as Alt, restores windows |
 | `karabiner`| `~/.config/karabiner/`    | macOS only: Linux-style shortcuts (see below) |
 | `git`      | `~/.gitconfig`            | Identity + `gh` as credential helper  |
-| `claude`   | `~/.claude/settings.json` | Claude Code settings only (see below) |
+| `claude`   | `~/.claude/settings.json`, `~/.claude/statusline-command.sh` | Claude Code settings and status line only (see below) |
 | `githooks` | —                         | gitleaks pre-commit hook for this repo |
 
 ## Install
@@ -72,7 +72,7 @@ Two related settings live outside `$HOME` or are rewritten by Xfce, so `install.
 
 ## Claude Code
 
-Only `settings.json` is tracked. `.gitignore` allow-lists `settings.json`, `CLAUDE.md`, `keybindings.json`, `agents/` and `commands/` under `claude/.claude/`. Credentials, transcripts and caches in `~/.claude` are never committed.
+Only `settings.json` and `statusline-command.sh` are tracked. The status line shows the folder, git branch, model, effort, context used, 5-hour and 7-day limits, and estimated session cost; it needs `jq`. `.gitignore` allow-lists `settings.json`, `statusline-command.sh`, `CLAUDE.md`, `keybindings.json`, `agents/` and `commands/` under `claude/.claude/`. Credentials, transcripts and caches in `~/.claude` are never committed.
 
 When the `claude` package is selected, `install.sh` also:
 

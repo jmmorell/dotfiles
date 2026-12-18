@@ -1,2 +1,7 @@
 # Només a macOS
 font-size = 15
+
+# Splits amb les mateixes tecles que Ghostty a Linux
+# (Cmd+D no arriba a Ghostty: Karabiner el fa servir per mostrar l'escriptori)
+keybind = ctrl+shift+o=new_split:right
+keybind = ctrl+shift+e=new_split:down

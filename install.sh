@@ -75,7 +75,7 @@ done
 
 # Shared dirs must be real directories, never symlinks into this repo:
 # otherwise every app (and Claude Code's credentials) would write here.
-mkdir -p "$HOME/.config" "$HOME/.claude"
+mkdir -p "$HOME/.config" "$HOME/.claude" "$HOME/.claude/skills"
 
 stow_args=(-d "$DIR" -t "$HOME" -R "${PACKAGES[@]}")
 

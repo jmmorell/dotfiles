@@ -14,7 +14,7 @@ Personal configuration for my Linux (Xubuntu) and macOS setups, managed with [GN
 | `karabiner`| `~/.config/karabiner/`    | macOS only: Linux-style shortcuts (see below) |
 | `linux`, `macos` | `~/.config/ghostty/os.ghostty` | Settings that differ between systems: Ghostty font size |
 | `git`      | `~/.gitconfig`            | Identity + `gh` as credential helper  |
-| `claude`   | `~/.claude/settings.json`, `~/.claude/statusline-command.sh` | Claude Code settings and status line only (see below) |
+| `claude`   | `~/.claude/settings.json`, `~/.claude/statusline-command.sh`, `~/.claude/skills/` | Claude Code settings, status line and my own skills (see below) |
 | `githooks` | —                         | gitleaks pre-commit hook for this repo |
 
 ## Using it yourself
@@ -83,7 +83,7 @@ Two related settings live outside `$HOME` or are rewritten by Xfce, so `install.
 
 ## Claude Code
 
-Only `settings.json` and `statusline-command.sh` are tracked. The status line shows the folder, git branch, model, effort, context used, 5-hour and 7-day limits, and estimated session cost; it needs `jq`. `.gitignore` allow-lists `settings.json`, `statusline-command.sh`, `CLAUDE.md`, `keybindings.json`, `agents/` and `commands/` under `claude/.claude/`. Credentials, transcripts and caches in `~/.claude` are never committed.
+Only `settings.json`, `statusline-command.sh` and my own skills in `skills/` are tracked. The status line shows the folder, git branch, model, effort, context used, 5-hour and 7-day limits, and estimated session cost; it needs `jq`. `.gitignore` allow-lists `settings.json`, `statusline-command.sh`, `CLAUDE.md`, `keybindings.json`, `agents/`, `commands/` and `skills/` under `claude/.claude/`. Credentials, transcripts and caches in `~/.claude` are never committed.
 
 When the `claude` package is selected, `install.sh` also:
 
@@ -91,6 +91,10 @@ When the `claude` package is selected, `install.sh` also:
 - copies Cloudflare's [security-audit](https://github.com/cloudflare/security-audit-skill) skill to `~/.claude/skills/`, pinned to a commit. To update it, review the changes upstream, bump `SKILL_COMMIT` in `install.sh` and re-run. Local edits to the copy are lost when the commit changes.
 
 If either step fails, it prints a warning and carries on.
+
+My own skills live in `claude/.claude/skills/`, and stow links each one into `~/.claude/skills/`, which `install.sh` keeps a real directory so that copied skills never land in this repo:
+
+- `ontology-audit`: audits a codebase for code that works around a mismatch between what a domain concept is and how the code models it, grouped by root cause. Run it with `/ontology-audit`.
 
 Approving "Always allow" in Claude Code writes rules into `settings.json`, so review `git diff` before committing.
 

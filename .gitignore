@@ -6,6 +6,7 @@ claude/.claude/*
 !claude/.claude/keybindings.json
 !claude/.claude/agents/
 !claude/.claude/commands/
+!claude/.claude/skills/
 
 # Karabiner-Elements: track the active config and my own rules only
 karabiner/.config/karabiner/automatic_backups/

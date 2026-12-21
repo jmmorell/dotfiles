@@ -112,7 +112,7 @@ Then link the macOS packages:
 
 **Ghostty** also reads `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`, and that file wins over `~/.config/ghostty/`. Empty or remove it after linking.
 
-**zsh**: the same `.zshrc` works on Linux and macOS. It loads Oh My Zsh if installed, otherwise just `compinit`, and then the files in `~/.zsh/`:
+**zsh**: the same `.zshrc` works on Linux and macOS. Ctrl+D on an empty line doesn't close the shell; type `exit`. It loads Oh My Zsh if installed, otherwise just `compinit`, and then the files in `~/.zsh/`:
 
 - `prompt.zsh`: path, git branch (`*` unstaged, `+` staged, `↑`/`↓` ahead/behind), exit status, duration over 5 s, and date/time on the right.
 - `aliases.zsh`: `ls` as a long listing with human-readable sizes and type markers; `la` adds hidden files.

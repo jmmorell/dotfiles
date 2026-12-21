@@ -10,6 +10,17 @@ export PATH
 # --- Editor ---
 export EDITOR=vim
 bindkey -e   # Amb EDITOR=vim, zsh passaria a mode vi (Ctrl+R, Ctrl+A… canviarien)
+setopt IGNORE_EOF   # Ctrl+D amb la línia buida no tanca el shell: cal escriure "exit"
+# Sense això, Ctrl+D amb la línia buida llistaria totes les ordres
+_ctrl_d() {
+  if [[ -z $BUFFER ]]; then
+    zle -M "Ctrl+D no tanca el shell: escriu exit"
+  else
+    zle delete-char-or-list
+  fi
+}
+zle -N _ctrl_d
+bindkey '^D' _ctrl_d
 
 # --- Base: Oh My Zsh si hi és; si no, només l'autocompletat de zsh ---
 if [ -f "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]; then

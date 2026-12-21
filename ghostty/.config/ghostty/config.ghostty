@@ -22,6 +22,8 @@ window-save-state = always
 
 # --- Tema ---
 theme = Atom One Light
+# Color amb què s'enfosqueixen els splits inactius (més suau que el gris del tema)
+unfocused-split-fill = #dddddd
 
 # --- Ajustos a part ("?" = opcional). Es carreguen després d'aquest fitxer, en aquest ordre ---
 # os.ghostty: mida de la font segons el sistema (paquet linux o macos)

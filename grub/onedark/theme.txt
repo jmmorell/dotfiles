@@ -1,0 +1,60 @@
+# GRUB theme with the One Dark palette (same family as Ghostty's Atom One Light
+# and `paleta onedark` in the ttys). Sized for 2560x1440; positions are in %.
+# The .pf2 fonts are built from JetBrains Mono by ../../grub-theme.sh.
+#
+# One Dark: bg 282c34, fg abb2bf, comment 5c6370, selection 3e4451, blue 61afef
+
+desktop-color: "#282c34"
+title-text: ""
+terminal-font: "JetBrains Mono Regular 24"
+
++ label {
+  left = 0
+  top = 20%
+  width = 100%
+  align = "center"
+  text = "Tria un sistema"
+  font = "JetBrains Mono Bold 32"
+  color = "#abb2bf"
+}
+
++ boot_menu {
+  left = 30%
+  top = 28%
+  width = 40%
+  height = 46%
+  item_font = "JetBrains Mono Regular 24"
+  item_color = "#abb2bf"
+  selected_item_font = "JetBrains Mono Bold 24"
+  selected_item_color = "#61afef"
+  item_height = 56
+  item_padding = 24
+  item_spacing = 8
+  icon_width = 0
+  icon_height = 0
+  item_icon_space = 0
+  selected_item_pixmap_style = "select_*.png"
+  scrollbar = false
+}
+
+# Countdown: GRUB fills in the seconds left
++ label {
+  id = "__timeout__"
+  left = 0
+  top = 78%
+  width = 100%
+  align = "center"
+  text = "Arrencada automàtica en %d s"
+  font = "JetBrains Mono Regular 20"
+  color = "#abb2bf"
+}
+
++ label {
+  left = 0
+  top = 83%
+  width = 100%
+  align = "center"
+  text = "↑ ↓  tria     Enter  arrenca     e  edita     c  consola"
+  font = "JetBrains Mono Regular 20"
+  color = "#5c6370"
+}

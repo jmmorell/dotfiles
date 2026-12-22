@@ -12,7 +12,7 @@ Personal configuration for my Linux (Xubuntu) and macOS setups, managed with [GN
 | `kitty`    | `~/.config/kitty/`        | JetBrains Mono, light theme           |
 | `ghostty`  | `~/.config/ghostty/`      | JetBrains Mono, Atom One Light theme, middle-click paste, left Option as Alt, restores windows |
 | `karabiner`| `~/.config/karabiner/`    | macOS only: Linux-style shortcuts (see below) |
-| `linux`, `macos` | `~/.config/ghostty/os.ghostty` | Settings that differ between systems: Ghostty font size and weight |
+| `linux`, `macos` | `~/.config/ghostty/os.ghostty` | Settings that differ between systems: Ghostty font size, plus split keys on macOS |
 | `git`      | `~/.gitconfig`            | Identity + `gh` as credential helper  |
 | `claude`   | `~/.claude/settings.json`, `~/.claude/statusline-command.sh`, `~/.claude/skills/` | Claude Code settings, status line and my own skills (see below) |
 | `githooks` | —                         | gitleaks pre-commit hook for this repo |
@@ -49,7 +49,7 @@ Stow never overwrites existing files. If `~/.bashrc` or another target already e
 - `stow`, `git`, [`gh`](https://cli.github.com/)
 - [Oh My Zsh](https://ohmyz.sh/) for `zsh` (optional; not used on macOS)
 - `curl` for vim: [vim-plug](https://github.com/junegunn/vim-plug) and plugins install themselves the first time vim starts
-- [kitty](https://sw.kovidgoyal.net/kitty/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/)
+- [kitty](https://sw.kovidgoyal.net/kitty/), [Ghostty](https://ghostty.org/) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/)
 - [gitleaks](https://github.com/gitleaks/gitleaks) ≥ 8.19 for the pre-commit hook
 
 ## Local overrides
@@ -64,6 +64,19 @@ Machine-specific settings and secrets go in untracked files, loaded last so they
 | `~/.config/ghostty/local.ghostty` | `config.ghostty` (`config-file`) |
 
 Installers that append to `~/.bashrc` or `~/.zshrc` still write into the tracked files, so review `git diff` before committing.
+
+## zsh
+
+The same `.zshrc` works on Linux and macOS. Ctrl+D on an empty line doesn't close the shell; type `exit`. It loads Oh My Zsh if installed, otherwise just `compinit`, and then the files in `~/.zsh/`:
+
+- `prompt.zsh`: path, git branch (`*` unstaged, `+` staged, `↑`/`↓` ahead/behind), exit status, duration over 5 s, and date/time on the right.
+- `aliases.zsh`: `ls` as a long listing with human-readable sizes and type markers; `la` adds hidden files.
+- `history.zsh`: 5000 timestamped commands, saved immediately but not shared with tabs already open; `h [text]` lists or searches them.
+- `completion.zsh`: Tab opens a menu you can move through with the arrow keys, case-insensitive (needs `compinit`).
+- `permisos.zsh`: macOS only; warns when you `cd` into a folder that macOS blocks for the terminal (Privacy & Security → Files & Folders).
+- `fzf.zsh`: [fzf](https://github.com/junegunn/fzf) lists for history (Ctrl+R), files (Ctrl+T) and directories (Alt+C), the last two with a preview, if installed (`brew install` / `apt install`).
+- `plugins.zsh`: loads [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) and [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) if installed (`brew install` / `apt install`), with colors tuned for a light theme. Suggestions come from history, then from completion. Load it last.
+- `tty.zsh`: Linux text consoles only (see below).
 
 ## Linux text consoles (ttys)
 
@@ -80,6 +93,14 @@ Two related settings live outside `$HOME` or are rewritten by Xfce, so `install.
   Then log out and back in.
 
 - **Larger console font:** run `./console-font.sh` (Terminus 12x24; needs `sudo`). For another size: `./console-font.sh 14x28`.
+
+## GRUB theme
+
+`grub/onedark/` is a minimal GRUB theme with the One Dark palette and JetBrains Mono, sized for 2560x1440. `grub/` is not a Stow package: run `./grub-theme.sh` (needs `sudo`). It builds the fonts, copies the theme to `/boot/grub/themes/onedark/`, sets `GRUB_THEME` in `/etc/default/grub` (previous file kept as `/etc/default/grub.bak`) and runs `update-grub`. Re-run it after editing the theme.
+
+The script is for Debian/Ubuntu (`update-grub`, `/boot/grub/`) and needs JetBrains Mono in `/usr/share/fonts/truetype/jetbrains-mono/` (`sudo apt install fonts-jetbrains-mono`). Positions are percentages, but font sizes and item height are in pixels, so on a 4K screen the text will look small.
+
+To go back to the default look, remove the `GRUB_THEME=` line and run `sudo update-grub`.
 
 ## Claude Code
 
@@ -115,16 +136,6 @@ Then link the macOS packages:
 ```
 
 **Ghostty** also reads `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`, and that file wins over `~/.config/ghostty/`. Empty or remove it after linking.
-
-**zsh**: the same `.zshrc` works on Linux and macOS. Ctrl+D on an empty line doesn't close the shell; type `exit`. It loads Oh My Zsh if installed, otherwise just `compinit`, and then the files in `~/.zsh/`:
-
-- `prompt.zsh`: path, git branch (`*` unstaged, `+` staged, `↑`/`↓` ahead/behind), exit status, duration over 5 s, and date/time on the right.
-- `aliases.zsh`: `ls` as a long listing with human-readable sizes and type markers; `la` adds hidden files.
-- `history.zsh`: 5000 timestamped commands, saved immediately but not shared with tabs already open; `h [text]` lists or searches them.
-- `completion.zsh`: Tab opens a menu you can move through with the arrow keys, case-insensitive (needs `compinit`).
-- `permisos.zsh`: macOS only; warns when you `cd` into a folder that macOS blocks for the terminal (Privacy & Security → Files & Folders).
-- `fzf.zsh`: [fzf](https://github.com/junegunn/fzf) lists for history (Ctrl+R), files (Ctrl+T) and directories (Alt+C), the last two with a preview, if installed (`brew install` / `apt install`).
-- `plugins.zsh`: loads [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) and [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) if installed (`brew install` / `apt install`), with colors tuned for a light theme. Suggestions come from history, then from completion. Load it last.
 
 **Karabiner-Elements** rewrites `karabiner.json` whenever you change something in its UI, so Stow must link the whole `~/.config/karabiner` directory, not the file. Move the existing directory away before running `install.sh`, then review `git diff` after changing settings in the app.
 

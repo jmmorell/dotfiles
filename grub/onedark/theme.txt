@@ -1,35 +1,49 @@
 # GRUB theme with the One Dark palette (same family as Ghostty's Atom One Light
-# and `paleta onedark` in the ttys). Sized for 2560x1440; positions are in %.
-# The .pf2 fonts are built from JetBrains Mono by ../../grub-theme.sh.
+# and `paleta onedark` in the ttys). Sized for 1024x768, the largest mode the
+# GTX 1050 Ti firmware offers (see `videoinfo` in the GRUB console); positions are in %.
+# Fonts: Terminus Bold, the console font of the ttys, built by ../../grub-theme.sh.
+# GRUB draws text without antialiasing, so a bitmap font stays crisp where
+# JetBrains Mono at 16 px came out with uneven strokes.
 #
 # One Dark: bg 282c34, fg abb2bf, comment 5c6370, selection 3e4451, blue 61afef
 
 desktop-color: "#282c34"
 title-text: ""
-terminal-font: "JetBrains Mono Regular 24"
+terminal-font: "Terminus Bold 16"
+
+# Like GRUB's own menu header. grub-theme.sh fills in the installed version.
++ label {
+  left = 0
+  top = 4%
+  width = 100%
+  align = "center"
+  text = "GNU GRUB  versió @GRUB_VERSION@"
+  font = "Terminus Bold 16"
+  color = "#5c6370"
+}
 
 + label {
   left = 0
-  top = 20%
+  top = 15%
   width = 100%
   align = "center"
   text = "Tria un sistema"
-  font = "JetBrains Mono Bold 32"
+  font = "Terminus Bold 22"
   color = "#abb2bf"
 }
 
 + boot_menu {
-  left = 30%
-  top = 28%
-  width = 40%
-  height = 46%
-  item_font = "JetBrains Mono Regular 24"
+  left = 15%
+  top = 24%
+  width = 70%
+  height = 52%
+  item_font = "Terminus Bold 20"
   item_color = "#abb2bf"
-  selected_item_font = "JetBrains Mono Bold 24"
+  selected_item_font = "Terminus Bold 20"
   selected_item_color = "#61afef"
-  item_height = 56
-  item_padding = 24
-  item_spacing = 8
+  item_height = 32
+  item_padding = 12
+  item_spacing = 4
   icon_width = 0
   icon_height = 0
   item_icon_space = 0
@@ -41,20 +55,20 @@ terminal-font: "JetBrains Mono Regular 24"
 + label {
   id = "__timeout__"
   left = 0
-  top = 78%
+  top = 82%
   width = 100%
   align = "center"
   text = "Arrencada automàtica en %d s"
-  font = "JetBrains Mono Regular 20"
+  font = "Terminus Bold 16"
   color = "#abb2bf"
 }
 
 + label {
   left = 0
-  top = 83%
+  top = 87%
   width = 100%
   align = "center"
-  text = "↑ ↓  tria     Enter  arrenca     e  edita     c  consola"
-  font = "JetBrains Mono Regular 20"
+  text = "↑ ↓  tria     Enter  arrenca     e  edita     c  consola     Esc  enrere"
+  font = "Terminus Bold 16"
   color = "#5c6370"
 }

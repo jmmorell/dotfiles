@@ -96,11 +96,15 @@ Two related settings live outside `$HOME` or are rewritten by Xfce, so `install.
 
 ## GRUB theme
 
-`grub/onedark/` is a minimal GRUB theme with the One Dark palette and JetBrains Mono, sized for 2560x1440. `grub/` is not a Stow package: run `./grub-theme.sh` (needs `sudo`). It builds the fonts, copies the theme to `/boot/grub/themes/onedark/`, sets `GRUB_THEME` in `/etc/default/grub` (previous file kept as `/etc/default/grub.bak`) and runs `update-grub`. Re-run it after editing the theme.
+`grub/onedark/` is a minimal GRUB theme with the One Dark palette and Terminus Bold, sized for 1024x768. `grub/` is not a Stow package: run `./grub-theme.sh` (needs `sudo`). It converts the fonts, copies the theme to `/boot/grub/themes/onedark/`, sets `GRUB_THEME` and `GRUB_GFXMODE` in `/etc/default/grub` (previous file kept as `/etc/default/grub.bak`) and runs `update-grub` when the config or the font files change. Re-run it after editing the theme.
 
-The script is for Debian/Ubuntu (`update-grub`, `/boot/grub/`) and needs JetBrains Mono in `/usr/share/fonts/truetype/jetbrains-mono/` (`sudo apt install fonts-jetbrains-mono`). Positions are percentages, but font sizes and item height are in pixels, so on a 4K screen the text will look small.
+The script is for Debian/Ubuntu (`update-grub`, `/boot/grub/`) and needs `python3` and the Terminus console fonts in `/usr/share/consolefonts/` (package `console-setup-linux`, installed by default). Positions are percentages, but font sizes and item height are in pixels.
 
-To go back to the default look, remove the `GRUB_THEME=` line and run `sudo update-grub`.
+GRUB draws text without antialiasing, so vector fonts like JetBrains Mono come out with uneven strokes at small sizes; a bitmap font stays crisp. `grub-mkfont` cannot read console fonts, so `grub/psf2bdf.py` converts them to BDF first.
+
+GRUB can only use the modes the graphics card's UEFI firmware offers, not the monitor's: `videoinfo` in the GRUB console (`c`) lists them. On my GTX 1050 Ti that is 800x600 and 1024x768, so the script sets `GRUB_GFXMODE=1024x768,auto` and the monitor stretches the 4:3 picture to 16:9. For another mode: `./grub-theme.sh 1920x1080` (the theme will then look smaller).
+
+To go back to the default look, remove the `GRUB_THEME=` line (and set `GRUB_GFXMODE=auto`) and run `sudo update-grub`.
 
 ## Claude Code
 

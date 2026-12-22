@@ -1,4 +1,4 @@
-# --- Prompt: ruta, branca git, error, durada, data/hora ---
+# --- Prompt: path, git branch, error, duration, date/time ---
 autoload -Uz vcs_info add-zsh-hook
 zmodload zsh/datetime
 
@@ -14,11 +14,11 @@ _prompt_preexec() { _prompt_start=$EPOCHREALTIME }
 _prompt_precmd() {
   local exit=$?
 
-  # Línia en blanc abans de cada prompt, excepte el primer
+  # Blank line before every prompt except the first
   if [[ -n $_prompt_drawn ]]; then print; else _prompt_drawn=1; fi
   vcs_info
 
-  # Branca + commits per pujar/baixar
+  # Branch + commits to push/pull
   local git="" ab="" counts
   if [[ -n $vcs_info_msg_0_ ]]; then
     counts=$(git rev-list --left-right --count @{upstream}...HEAD 2>/dev/null)
@@ -30,7 +30,7 @@ _prompt_precmd() {
     git="$vcs_info_msg_0_$ab"
   fi
 
-  # Error i durada (només si s'ha executat una ordre)
+  # Error and duration (only if a command ran)
   local err="" took=""
   if [[ -n $_prompt_start ]]; then
     local -i secs=$(( EPOCHREALTIME - _prompt_start ))
@@ -39,20 +39,20 @@ _prompt_precmd() {
     unset _prompt_start
   fi
 
-  # Data: "14 Dec 14:32"
+  # Date: "14 Dec 14:32"
   local date=$(LC_ALL=C; strftime '%-d %b' $EPOCHSECONDS)
   local hora=$(strftime '%H:%M' $EPOCHSECONDS)
 
-  # Textos sense colors per calcular l'espai entre esquerra i dreta
+  # Uncoloured texts to work out the space between left and right
   local path_txt=${(%):-%~}
   local left_txt="$path_txt${git:+  $git}"
   local right_txt="${err:+$err  }${took:+$took  }$date $hora"
   local -i pad=$(( COLUMNS - ${(m)#left_txt} - ${(m)#right_txt} - 1 ))
   (( pad < 2 )) && pad=2
 
-  # Escapa % per si una branca o ruta en conté
+  # Escape % in case a branch or path contains one
   git=${git//\%/%%}; path_txt=${path_txt//\%/%%}
-  # Amb PROMPT_SUBST (Oh My Zsh l'activa), evita executar $(...) o `...`
+  # With PROMPT_SUBST (Oh My Zsh turns it on), avoid running $(...) or `...`
   if [[ -o promptsubst ]]; then
     git=${git//\\/\\\\};           path_txt=${path_txt//\\/\\\\}
     git=${git//\$/\\\$};           path_txt=${path_txt//\$/\\\$}
@@ -68,7 +68,7 @@ _prompt_precmd() {
   PROMPT+=$'\n'"%(?.%F{green}.%F{red})%(!.#.▶)%f "
 }
 
-# L'ordre que escrius, en negreta; el text trobat amb Ctrl+R, amb fons groc
+# The command you type, in bold; text found with Ctrl+R, on a yellow background
 zle_highlight=(default:bold isearch:bg=yellow,fg=black,bold)
 
 add-zsh-hook preexec _prompt_preexec

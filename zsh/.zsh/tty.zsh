@@ -1,10 +1,10 @@
-# Consola de text de Linux (tty1-tty6)
+# Linux text console (tty1-tty6)
 
-# --- Paleta de 16 colors per a les tty (als terminals gràfics no fa res) ---
+# --- 16-colour palette for the ttys (does nothing in graphical terminals) ---
 paleta() {
   [[ $TERM == linux && -t 1 ]] || return 0
   local -a c; local i
-  # Ordre: negre(fons) vermell verd groc blau magenta cian blanc(text), i els 8 brillants
+  # Order: black(bg) red green yellow blue magenta cyan white(text), then the 8 bright ones
   case $1 in
     onelight)   c=(fafafa e45649 50a14f c18401 4078f2 a626a4 0184bc 383a42
                    a0a1a7 ca1243 3b8039 986801 2a5bd0 7f1d7d 01658f 1e1f24) ;;
@@ -38,7 +38,7 @@ paleta() {
   for i in {1..16}; do printf '\e]P%X%s' $((i-1)) ${c[i]}; done
   clear
 }
-[[ -o login ]] && paleta onedark   # en entrar a la tty (no als zsh que s'hi obren a dins)
+[[ -o login ]] && paleta onedark   # on logging in to the tty (not in zsh shells opened inside it)
 
-# --- Claude Code: tema fosc només a les tty (a la resta, el de settings.json) ---
+# --- Claude Code: dark theme only in the ttys (elsewhere, the one in settings.json) ---
 [[ $TERM == linux ]] && alias claude="claude --settings '{\"theme\":\"dark-ansi\"}'"

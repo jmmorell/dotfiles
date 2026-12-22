@@ -1,9 +1,9 @@
-# --- Autocompletat amb Tab ---
-# Necessita compinit (el crida Oh My Zsh, o el ~/.zshrc local abans d'aquest fitxer).
+# --- Tab completion ---
+# Needs compinit (called by Oh My Zsh, or by ~/.zshrc before this file).
 zmodload zsh/complist
 
-# Menú navegable amb fletxes, amb la selecció ressaltada
+# Menu navigable with the arrow keys, with the selection highlighted
 zstyle ':completion:*' menu select
 
-# Sense distingir majúscules: "doc" completa "Documents"
+# Case-insensitive: "doc" completes "Documents"
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'

@@ -1,6 +1,6 @@
-# Programes d'aquest Mac. Instal·la'ls amb: brew bundle --file ~/dotfiles/Brewfile
+# Programs for this Mac. Install them with: brew bundle --file ~/dotfiles/Brewfile
 
-# --- Dotfiles i terminal ---
+# --- Dotfiles and terminal ---
 brew "stow"
 brew "git"
 brew "gh"
@@ -9,10 +9,10 @@ brew "fzf"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 cask "ghostty"
-cask "font-jetbrains-mono"   # La fa servir Ghostty
+cask "font-jetbrains-mono"   # Used by Ghostty
 cask "karabiner-elements"
 
-# --- Desenvolupament ---
+# --- Development ---
 brew "go"
 brew "golangci-lint"
 go "golang.org/x/tools/gopls"
@@ -20,8 +20,8 @@ brew "mermaid-cli"
 cask "claude-code"
 cask "visual-studio-code"
 
-# --- Contenidors, Kubernetes i núvol ---
-cask "orbstack"   # També porta docker i kubectl
+# --- Containers, Kubernetes and cloud ---
+cask "orbstack"   # Also provides docker and kubectl
 brew "helm"
 brew "kind"
 brew "kubeconform"
@@ -29,13 +29,13 @@ tap "hashicorp/tap"
 brew "hashicorp/tap/terraform", trusted: true
 cask "gcloud-cli"
 
-# --- Utilitats d'escriptori ---
+# --- Desktop utilities ---
 cask "alt-tab"
 cask "maccy"
 tap "anomalyco/tap"
 cask "anomalyco/tap/hex", trusted: true
 
-# --- Extensions de VS Code ---
+# --- VS Code extensions ---
 vscode "anthropic.claude-code"
 vscode "b4456609.theme-atom-one-light"
 vscode "davidanson.vscode-markdownlint"

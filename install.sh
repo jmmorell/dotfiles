@@ -7,7 +7,7 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 
 # "linux" and "macos" hold the settings that differ between systems.
 case "$(uname -s)" in
-  Darwin) OS_PACKAGE=macos; DEFAULT_PACKAGES=(zsh vim ghostty karabiner git claude) ;;
+  Darwin) OS_PACKAGE=macos; DEFAULT_PACKAGES=(zsh vim ghostty rex karabiner git claude) ;;
   *)      OS_PACKAGE=linux; DEFAULT_PACKAGES=(bash zsh vim kitty ghostty git claude) ;;
 esac
 
@@ -76,6 +76,9 @@ done
 # Shared dirs must be real directories, never symlinks into this repo:
 # otherwise every app (and Claude Code's credentials) would write here.
 mkdir -p "$HOME/.config" "$HOME/.claude" "$HOME/.claude/skills"
+case " ${PACKAGES[*]} " in
+  *" rex "*) mkdir -p "$HOME/.config/rex" ;;
+esac
 
 stow_args=(-d "$DIR" -t "$HOME" -R "${PACKAGES[@]}")
 

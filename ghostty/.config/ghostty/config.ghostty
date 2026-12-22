@@ -2,30 +2,30 @@
 font-family = JetBrains Mono
 adjust-font-baseline = -1
 
-# --- Pestanyes ---
+# --- Tabs ---
 keybind = ctrl+page_down=next_tab
 keybind = ctrl+page_up=previous_tab
 
-# --- Ratolí ---
+# --- Mouse ---
 middle-click-action = clipboard-paste
-# Copia en seleccionar, al mateix porta-retalls que enganxa el clic del mig
+# Copy on select, to the same clipboard that middle-click pastes from
 copy-on-select = both
 
-# --- Teclat ---
-# Option esquerra = Alt (dreceres de zsh com Alt+.), Option dreta = caràcters (@ # | \)
+# --- Keyboard ---
+# Left Option = Alt (zsh shortcuts like Alt+.), right Option = characters (@ # | \)
 macos-option-as-alt = left
 
-# --- Comportament ---
+# --- Behaviour ---
 confirm-close-surface = true
 window-save-state = always
 
-# --- Tema ---
+# --- Theme ---
 theme = Atom One Light
-# Color amb què s'enfosqueixen els splits inactius (més suau que el gris del tema)
+# Colour used to dim inactive splits (softer than the theme's grey)
 unfocused-split-fill = #dddddd
 
-# --- Ajustos a part ("?" = opcional). Es carreguen després d'aquest fitxer, en aquest ordre ---
-# os.ghostty: mida de la font segons el sistema (paquet linux o macos)
-# local.ghostty: només d'aquesta màquina, fora de git
+# --- Separate settings ("?" = optional). Loaded after this file, in this order ---
+# os.ghostty: font size for each system (linux or macos package)
+# local.ghostty: this machine only, outside git
 config-file = ?~/.config/ghostty/os.ghostty
 config-file = ?~/.config/ghostty/local.ghostty

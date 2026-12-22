@@ -2,13 +2,13 @@
 set number			 					" Show line numbers
 set cursorline						" Highlight current line
 
-" Indetation & Tabs
+" Indentation & Tabs
 set noexpandtab						" Use real tabs, not spaces 
 set tabstop=2
 set shiftwidth=2
 set smartindent						" Autoindent new lines
 
-" Seach behaviour
+" Search behaviour
 set ignorecase 						" Case-insenstive search...
 set smartcase 						" ...unlles you type capital letters
 set hlsearch							" Highlight matches
@@ -22,7 +22,7 @@ set noerrorbells  				" Do not use beep error
 set visualbell						" Flash screen on error
 set backspace=indent,eol,start
 
-" Appareance
+" Appearance
 syntax on 								" Enable syntax highlighting
 
 " Performance

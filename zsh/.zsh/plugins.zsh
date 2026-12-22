@@ -1,7 +1,7 @@
-# --- Connectors (només es carreguen si estan instal·lats) ---
+# --- Plugins (loaded only if installed) ---
 # macOS: brew install zsh-autosuggestions zsh-syntax-highlighting
 # Ubuntu: sudo apt install zsh-autosuggestions zsh-syntax-highlighting
-# Carrega aquest fitxer l'últim, després del prompt i dels alias.
+# Load this file last, after the prompt and the aliases.
 
 _zsh_load_plugin() {
   local dir
@@ -14,20 +14,20 @@ _zsh_load_plugin() {
   return 1
 }
 
-# Suggeriments en gris: primer de l'historial i, si no n'hi ha, de l'autocompletat.
-# → per acceptar-los
+# Grey suggestions: from history first and, if none, from completion.
+# → to accept them
 ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#bbbbbb'
 _zsh_load_plugin zsh-autosuggestions
 
-# Colors de l'ordre mentre l'escrius (ha de ser l'últim connector)
+# Colours the command as you type it (must be the last plugin)
 if _zsh_load_plugin zsh-syntax-highlighting; then
-  # El groc per defecte es llegeix malament amb un tema clar
+  # The default yellow is hard to read on a light theme
   ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=blue'
   ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=magenta'
   ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=magenta'
   ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]='fg=magenta'
-  # Manté la negreta de la línia d'ordres també al text pintat
+  # Keep the command line's bold on the highlighted text too
   () {
     local style
     for style in ${(k)ZSH_HIGHLIGHT_STYLES}; do

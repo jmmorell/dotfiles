@@ -1,15 +1,15 @@
-# --- Historial ---
+# --- History ---
 HISTFILE=~/.zsh_history
 HISTSIZE=5000
 SAVEHIST=5000
-unsetopt SHARE_HISTORY      # No comparteix l'historial entre pestanyes obertes (Oh My Zsh ho activa)
-setopt INC_APPEND_HISTORY   # Desa cada ordre immediatament (les altres pestanyes la veuen en obrir-se)
-setopt HIST_IGNORE_DUPS     # No desa una ordre repetida just després de si mateixa
-setopt HIST_REDUCE_BLANKS   # Treu espais sobrers abans de desar
-setopt EXTENDED_HISTORY     # Desa la data i hora de cada ordre
+unsetopt SHARE_HISTORY      # Don't share history between open tabs (Oh My Zsh turns it on)
+setopt INC_APPEND_HISTORY   # Save each command immediately (other tabs see it when they open)
+setopt HIST_IGNORE_DUPS     # Don't save a command repeated right after itself
+setopt HIST_REDUCE_BLANKS   # Strip extra spaces before saving
+setopt EXTENDED_HISTORY     # Save the date and time of each command
 
-# h            → últimes 40 ordres, amb número, data i hora
-# h text       → totes les ordres que contenen "text"
+# h            → last 40 commands, with number, date and time
+# h text       → every command that contains "text"
 h() {
   local out
   if (( $# )); then

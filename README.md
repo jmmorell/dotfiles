@@ -80,7 +80,7 @@ The same `.zshrc` works on Linux and macOS. Ctrl+D on an empty line doesn't clos
 
 ## Linux text consoles (ttys)
 
-`zsh/.zsh/tty.zsh` only acts when `$TERM` is `linux`. It adds `paleta <name>` to change the 16 console colours (`paleta reset` restores them) and starts Claude Code with its dark ANSI theme.
+`zsh/.zsh/tty.zsh` only acts when `$TERM` is `linux`. It applies the One Dark palette at login, adds `paleta <name>` to change the 16 console colours (`paleta reset` restores them) and starts Claude Code with its dark ANSI theme.
 
 Two related settings live outside `$HOME` or are rewritten by Xfce, so `install.sh` does not apply them:
 

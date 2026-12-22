@@ -38,7 +38,7 @@ paleta() {
   for i in {1..16}; do printf '\e]P%X%s' $((i-1)) ${c[i]}; done
   clear
 }
-# paleta onedark   # descomenta per aplicar una paleta en entrar a la tty
+[[ -o login ]] && paleta onedark   # en entrar a la tty (no als zsh que s'hi obren a dins)
 
 # --- Claude Code: tema fosc només a les tty (a la resta, el de settings.json) ---
 [[ $TERM == linux ]] && alias claude="claude --settings '{\"theme\":\"dark-ansi\"}'"

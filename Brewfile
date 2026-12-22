@@ -9,6 +9,7 @@ brew "fzf"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 cask "ghostty"
+cask "font-jetbrains-mono"   # La fa servir Ghostty
 cask "karabiner-elements"
 
 # --- Desenvolupament ---

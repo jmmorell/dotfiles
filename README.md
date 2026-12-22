@@ -12,7 +12,7 @@ Personal configuration for my Linux (Xubuntu) and macOS setups, managed with [GN
 | `kitty`    | `~/.config/kitty/`        | JetBrains Mono, light theme           |
 | `ghostty`  | `~/.config/ghostty/`      | JetBrains Mono, Atom One Light theme, middle-click paste, left Option as Alt, restores windows |
 | `karabiner`| `~/.config/karabiner/`    | macOS only: Linux-style shortcuts (see below) |
-| `linux`, `macos` | `~/.config/ghostty/os.ghostty` | Settings that differ between systems: Ghostty font size |
+| `linux`, `macos` | `~/.config/ghostty/os.ghostty` | Settings that differ between systems: Ghostty font size and weight |
 | `git`      | `~/.gitconfig`            | Identity + `gh` as credential helper  |
 | `claude`   | `~/.claude/settings.json`, `~/.claude/statusline-command.sh`, `~/.claude/skills/` | Claude Code settings, status line and my own skills (see below) |
 | `githooks` | —                         | gitleaks pre-commit hook for this repo |

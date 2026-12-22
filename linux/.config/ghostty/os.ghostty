@@ -1,2 +1,4 @@
 # Només a Linux
 font-size = 12
+# Tot el text en negreta (a macOS, només el que es marca com a negreta)
+font-style = Bold

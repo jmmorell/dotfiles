@@ -11,6 +11,7 @@ Personal configuration for my Linux (Xubuntu) and macOS setups, managed with [GN
 | `vim`      | `~/.vimrc`                | vim-plug, `vim-one` light theme       |
 | `kitty`    | `~/.config/kitty/`        | JetBrains Mono, light theme           |
 | `ghostty`  | `~/.config/ghostty/`      | JetBrains Mono, Atom One Light theme, middle-click paste, left Option as Alt, restores windows |
+| `rex`      | `~/.config/rex/`          | macOS only: same tab and split keys, font and theme as Ghostty (see below) |
 | `karabiner`| `~/.config/karabiner/`    | macOS only: Linux-style shortcuts (see below) |
 | `linux`, `macos` | `~/.config/ghostty/os.ghostty` | Settings that differ between systems: Ghostty font size and split keys (Win+Alt+arrows to move, Win+Ctrl+arrows to resize, as Cmd on macOS) |
 | `git`      | `~/.gitconfig`            | Identity + `gh` as credential helper  |
@@ -34,7 +35,7 @@ git clone https://github.com/jmmorell/dotfiles.git ~/dotfiles
 By default it links:
 
 - **Linux:** `bash zsh vim kitty ghostty git claude linux`
-- **macOS:** `zsh vim ghostty karabiner git claude macos`
+- **macOS:** `zsh vim ghostty rex karabiner git claude macos`
 
 Selecting `ghostty` also links `linux` or `macos`, whichever matches.
 
@@ -140,6 +141,8 @@ Then link the macOS packages:
 ```
 
 **Ghostty** also reads `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`, and that file wins over `~/.config/ghostty/`. Empty or remove it after linking.
+
+**Rex** keeps its font, theme and other settings in the app, not in `init.lua`. On a new Mac, run *Apply My Settings* and *Import My Theme* from its command palette; `init.lua` defines both. After editing `init.lua`, run `rex config reload`, and *Apply My Settings* again if you changed a setting.
 
 **Karabiner-Elements** rewrites `karabiner.json` whenever you change something in its UI, so Stow must link the whole `~/.config/karabiner` directory, not the file. Move the existing directory away before running `install.sh`, then review `git diff` after changing settings in the app.
 

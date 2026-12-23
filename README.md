@@ -121,6 +121,7 @@ If either step fails, it prints a warning and carries on.
 My own skills live in `claude/.claude/skills/`, and stow links each one into `~/.claude/skills/`, which `install.sh` keeps a real directory so that copied skills never land in this repo:
 
 - `ontology-audit`: audits a codebase for code that works around a mismatch between what a domain concept is and how the code models it, grouped by root cause. Run it with `/ontology-audit`.
+- `code-smells`: scans a codebase, or one path, for Fowler's code smells and ranks the refactors that remove them by impact, effort and risk. Run it with `/code-smells`.
 
 Approving "Always allow" in Claude Code writes rules into `settings.json`, so review `git diff` before committing.
 

@@ -83,7 +83,7 @@ The same `.zshrc` works on Linux and macOS. Ctrl+D on an empty line doesn't clos
 
 `zsh/.zsh/tty.zsh` only acts when `$TERM` is `linux`. It applies the One Dark palette at login, adds `paleta <name>` to change the 16 console colours (`paleta reset` restores them) and starts Claude Code with its dark ANSI theme.
 
-Two related settings live outside `$HOME` or are rewritten by Xfce, so `install.sh` does not apply them:
+These related settings live outside `$HOME` or are rewritten by Xfce, so `install.sh` does not apply them:
 
 - **Black screen with only the cursor when returning from a tty to Xfce (NVIDIA):** make the compositor use `xpresent`:
 
@@ -94,6 +94,14 @@ Two related settings live outside `$HOME` or are rewritten by Xfce, so `install.
   Then log out and back in.
 
 - **Larger console font:** run `./console-font.sh` (Terminus 12x24; needs `sudo`). For another size: `./console-font.sh 14x28`.
+
+- **Mouse in the ttys:** `sudo apt install gpm`. Drag to copy, middle-click to paste. Vim gets the clicks too: hold Shift to select text there.
+
+  Left-handed (swaps the left and right buttons):
+
+  ```sh
+  sudo sed -i "s/^append=.*/append='-B 321'/" /etc/gpm.conf && sudo systemctl restart gpm
+  ```
 
 ## GRUB theme
 

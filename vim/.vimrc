@@ -53,6 +53,7 @@ if $TERM ==# 'linux'
     " Pure console: limited colors
     set notermguicolors
     set t_Co=16
+    set mouse=a             " Mouse through gpm (hold Shift to select text)
     colorscheme desert
 else
     " Terminal emulator

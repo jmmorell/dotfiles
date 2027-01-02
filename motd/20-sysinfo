@@ -1,0 +1,115 @@
+#!/bin/sh
+# Random cat and system summary for the login message. Runs as root at every login: keep it fast.
+export LC_ALL=C
+
+row() { printf '%-12s %s\n' "$1" "$2"; }
+
+summary() {
+  row 'Uptime:' "$(uptime -p | sed 's/^up //')"
+  row 'Load:' "$(cut -d' ' -f1-3 /proc/loadavg) ($(nproc) cores)"
+  row 'Memory:' "$(free -h | awk '/^Mem:/ {print $3 " of " $2}')"
+  for dir in / /home; do
+    # Skip /home when it is not a separate partition
+    [ "$dir" = / ] || mountpoint -q "$dir" || continue
+    row "Disk $dir:" "$(df -h --output=used,size,pcent "$dir" | awk 'NR==2 {print $1 " of " $2 " (" $3 ")"}')"
+  done
+  ip=$(ip -4 route get 1.1.1.1 2>/dev/null | sed -n 's/.* src \([^ ]*\).*/\1/p')
+  row 'IP:' "${ip:-no network}"
+}
+
+# Cats of any height, separated by a blank line. Up to 36 columns wide, so that
+# the summary still fits beside them in 80 columns.
+cats() {
+  cat <<'CATS'
+ /\_/\
+( o.o )
+ > ^ <
+
+ /\_/\
+( -.- )z
+ > ^ <
+
+ /\_/\
+( ^.^ )
+(")_(")
+
+  ╱|、
+(˚ˎ 。7  
+ |、˜〵          
+じしˍ,)ノ
+
+ /\_/\
+( O.O )
+ > o <
+
+₍^. ‸ .^₎⟆     
+
+  /\_/\
+=( 'w' )=
+  )   (
+
+ |\---/|
+ | o_o |
+  \_^_/
+
+    |\__/,|   (`\
+  _.|o o  |_   ) )
+-(((---(((--------
+
+  /\_/\
+ ( o.o )
+  > ^ <
+ /     \
+(  | |  )
+ \_|_|_/
+
+ ____
+(.   \
+  \  |  
+   \ |___(\--/)
+ __/    (  . . )
+"'._.    '-.O.'
+     '-.  \ "|\
+        '.,,/'.,,
+
+ /\_/\ ♥
+ >^,^<
+  / \
+ (___)_/
+
+           _
+   /\ /\  ((
+ =( ^x^ )= ))
+----m-m----
+CATS
+}
+
+# A random cat on the left and the summary on the right, both centred vertically.
+# $1 forces a cat by number, for testing.
+count=$(cats | awk 'BEGIN { RS = "" } END { print NR }')
+pick=${1:-$(shuf -n 1 -i "1-$count")}
+printf '\n'
+art=$(cats | awk -v pick="$pick" 'BEGIN { RS = "" } NR == pick' | sed 's/ *$//')
+info=$(summary)
+
+# Columns on screen of the widest line: some characters take two, or several bytes
+width() { printf '%s\n' "$1" | LC_ALL=C.UTF-8 wc -L; }
+height() { printf '%s\n' "$1" | wc -l; }
+# Line $2 of the text $1, or nothing when it is out of range
+line() { [ "$2" -lt 1 ] || printf '%s\n' "$1" | sed -n "$2p"; }
+
+w=$(width "$art")
+h=$(height "$art")
+n=$(height "$info")
+rows=$((h > n ? h : n))
+i=1
+while [ "$i" -le "$rows" ]; do
+  left=$(line "$art" $((i - (rows - h) / 2)))
+  right=$(line "$info" $((i - (rows - n) / 2)))
+  printf '  %s%*s   %s\n' "$left" $((w - $(width "$left"))) '' "$right"
+  i=$((i + 1))
+done | sed 's/ *$//'
+
+# Only when something has failed
+failed=$(systemctl --failed --no-legend --plain 2>/dev/null | awk '{print $1}' | paste -sd' ')
+[ -z "$failed" ] || printf '\n  ! Failed services: %s\n' "$failed"

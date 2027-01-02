@@ -35,7 +35,7 @@ fi
 
 # --- Own configuration (~/.zsh) ---
 # After Oh My Zsh, which changes history and aliases. "plugins" must be last.
-for _f in history aliases prompt completion permisos fzf tty plugins; do
+for _f in history aliases prompt completion permisos fzf tty terminal plugins; do
   [ -f "$HOME/.zsh/$_f.zsh" ] && source "$HOME/.zsh/$_f.zsh"
 done
 unset _f

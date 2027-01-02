@@ -78,6 +78,7 @@ The same `.zshrc` works on Linux and macOS. Ctrl+D on an empty line doesn't clos
 - `fzf.zsh`: [fzf](https://github.com/junegunn/fzf) lists for history (Ctrl+R), files (Ctrl+T) and directories (Alt+C), the last two with a preview, if installed (`brew install` / `apt install`).
 - `plugins.zsh`: loads [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions) and [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting) if installed (`brew install` / `apt install`), with colors tuned for a light theme. Suggestions come from history, then from completion. Load it last.
 - `tty.zsh`: Linux text consoles only (see below).
+- `terminal.zsh`: before each prompt, turns off mouse, focus and keyboard modes left on by a dropped `ssh` or a crashed program.
 
 ## Linux text consoles (ttys)
 

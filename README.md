@@ -104,6 +104,15 @@ These related settings live outside `$HOME` or are rewritten by Xfce, so `instal
   sudo sed -i "s/^append=.*/append='-B 321'/" /etc/gpm.conf && sudo systemctl restart gpm
   ```
 
+## Login message (SSH)
+
+`motd/20-sysinfo` adds a random ASCII cat and a system summary (uptime, load, memory, disks, IP and failed services) to Ubuntu's login message. `motd/` is not a Stow package: run `./motd.sh` (needs `sudo`). It copies the script to `/etc/update-motd.d/` and disables Ubuntu's help links; the version and the update notices stay. Re-run it after editing the script.
+
+- **Add a cat:** append it to the list in `cats()`, after a blank line. Any height, up to 36 columns wide, with no blank lines inside. To preview cat number 7: `sh motd/20-sysinfo 7`.
+- **Undo:** `sudo rm /etc/update-motd.d/20-sysinfo && sudo chmod +x /etc/update-motd.d/10-help-text`.
+
+The ttys don't show it, because applying the palette at login clears the screen.
+
 ## GRUB theme
 
 `grub/onedark/` is a minimal GRUB theme with the One Dark palette and Terminus Bold, sized for 1024x768. `grub/` is not a Stow package: run `./grub-theme.sh` (needs `sudo`). It converts the fonts, copies the theme to `/boot/grub/themes/onedark/`, sets `GRUB_THEME` and `GRUB_GFXMODE` in `/etc/default/grub` (previous file kept as `/etc/default/grub.bak`) and runs `update-grub` when the config or the font files change. Re-run it after editing the theme.
